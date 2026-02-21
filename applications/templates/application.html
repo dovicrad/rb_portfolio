@@ -15,8 +15,8 @@
     <div class="row">
         <!-- General Information -->
         <div class="col-md-6 mb-4">
-            <div class="card h-100">
-                <div class="card-header">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-white fw-bold">
                     Obecné informace
                 </div>
                 <ul class="list-group list-group-flush">
@@ -28,8 +28,8 @@
 
         <!-- Ownership -->
         <div class="col-md-6 mb-4">
-            <div class="card h-100">
-                <div class="card-header">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-white fw-bold">
                     Vlastnictví
                 </div>
                 <ul class="list-group list-group-flush">
@@ -44,8 +44,8 @@
     <div class="row">
         <!-- Environments -->
         <div class="col-md-6 mb-4">
-            <div class="card h-100">
-                <div class="card-header">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-white fw-bold">
                     Prostředí
                 </div>
                 <div class="card-body">
@@ -66,8 +66,8 @@
 
         <!-- Technologies -->
         <div class="col-md-6 mb-4">
-            <div class="card h-100">
-                <div class="card-header">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-white fw-bold">
                     Technologie
                 </div>
                 <div class="card-body">
@@ -94,8 +94,8 @@
     <div class="row">
         <!-- Capabilities -->
         <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                <div class="card-header">Schopnosti</div>
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-white fw-bold">Schopnosti</div>
                 <div class="card-body">
                     {% if application.capabilities.all %}
                         <ul>
@@ -112,8 +112,8 @@
 
         <!-- Tech Debt -->
         <div class="col-md-4 mb-4">
-            <div class="card h-100 border-warning">
-                <div class="card-header bg-warning text-dark">Technický dluh</div>
+            <div class="card h-100 border-warning shadow-sm">
+                <div class="card-header bg-warning text-dark fw-bold">Technický dluh</div>
                 <div class="card-body">
                     {% if application.tech_debts.all %}
                         <ul>
@@ -130,8 +130,8 @@
 
         <!-- Risks -->
         <div class="col-md-4 mb-4">
-            <div class="card h-100 border-danger">
-                <div class="card-header bg-danger text-white">Rizika</div>
+            <div class="card h-100 border-danger shadow-sm">
+                <div class="card-header bg-danger text-white fw-bold">Rizika</div>
                 <div class="card-body">
                     {% if application.risks.all %}
                         <ul>

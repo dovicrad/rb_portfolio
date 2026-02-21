@@ -6,8 +6,8 @@
 
     <div class="row mb-4">
         <div class="col-md-3">
-            <div class="card text-white bg-primary mb-3 h-100">
-                <div class="card-header">Celkem aplikací</div>
+            <div class="card text-white bg-primary mb-3 h-100 shadow-sm">
+                <div class="card-header border-0">Celkem aplikací</div>
                 <div class="card-body">
                     <h2 class="card-title display-4">{{ total_apps }}</h2>
                 </div>
@@ -17,8 +17,8 @@
 
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                <div class="card-header">Aplikace podle typu</div>
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-white fw-bold">Aplikace podle typu</div>
                 <ul class="list-group list-group-flush">
                     {% for item in apps_by_type %}
                     <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -31,8 +31,8 @@
         </div>
 
         <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                <div class="card-header">Aplikace podle kritičnosti</div>
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-white fw-bold">Aplikace podle kritičnosti</div>
                 <ul class="list-group list-group-flush">
                     {% for item in apps_by_criticality %}
                     <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -45,8 +45,8 @@
         </div>
 
         <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                <div class="card-header">Aplikace podle domény</div>
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-white fw-bold">Aplikace podle domény</div>
                 <ul class="list-group list-group-flush">
                     {% for item in apps_by_domain %}
                     <li class="list-group-item d-flex justify-content-between align-items-center">
