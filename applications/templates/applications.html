@@ -15,7 +15,7 @@
                             {{ app.name }}
                         </a>
                     </h5>
-                    <span class="badge bg-primary">{{ app.app_type }}</span>
+                    <span class="badge bg-warning text-dark">{{ app.app_type }}</span>
                 </div>
                 <div class="card-body pt-2">
                     <h6 class="card-subtitle mb-3 text-muted">{{ app.domain }}</h6>
@@ -49,8 +49,8 @@
                         {% if app.technologies.all %}
                         <div class="d-flex flex-wrap gap-1 mt-1">
                             {% for tech in app.technologies.all %}
-                            <span class="badge bg-secondary" style="font-size: 0.7rem;">{{ tech.stack }}</span>
-                            <span class="badge bg-info text-dark" style="font-size: 0.7rem;">{{ tech.database }}</span>
+                            <span class="badge bg-dark" style="font-size: 0.7rem;">{{ tech.stack }}</span>
+                            <span class="badge bg-warning text-dark" style="font-size: 0.7rem;">{{ tech.database }}</span>
                             {% endfor %}
                         </div>
                         {% else %}
@@ -59,7 +59,7 @@
                     </div>
                 </div>
                 <div class="card-footer bg-white border-top-0 text-end pb-3">
-                    <a href="{% url 'application_detail' app.pk %}" class="btn btn-sm btn-outline-primary">Zobrazit detaily</a>
+                    <a href="{% url 'application_detail' app.pk %}" class="btn btn-sm btn-outline-dark">Zobrazit detaily</a>
                 </div>
             </div>
         </div>
