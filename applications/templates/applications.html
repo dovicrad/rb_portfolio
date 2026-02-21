@@ -1,25 +1,31 @@
 {% extends 'base.html' %}
 
+{% block title %}Aplikace{% endblock %}
+
 {% block content %}
-<h2 class="mb-4">Applications</h2>
+<h2 class="mb-4">Aplikace</h2>
 <div class="row row-cols-1 row-cols-md-2 g-4">
     {% for app in applications %}
     <div class="col">
         <div class="card h-100 shadow-sm">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="card-title mb-0">{{ app.name }}</h5>
+                <h5 class="card-title mb-0">
+                    <a href="{% url 'application_detail' app.pk %}" class="text-decoration-none text-dark">
+                        {{ app.name }}
+                    </a>
+                </h5>
                 <span class="badge bg-primary">{{ app.app_type }}</span>
             </div>
             <div class="card-body">
                 <h6 class="card-subtitle mb-2 text-muted">{{ app.domain }}</h6>
                 <p class="card-text">
-                    <small><strong>Lifecycle:</strong> {{ app.lifecycle }} | <strong>Criticality:</strong> {{ app.criticality }}</small><br>
-                    <small><strong>Owner:</strong> {{ app.business_owner }} (IT: {{ app.it_owner }})</small>
+                    <small><strong>Životní cyklus:</strong> {{ app.lifecycle }} | <strong>Kritičnost:</strong> {{ app.criticality }}</small><br>
+                    <small><strong>Vlastník:</strong> {{ app.business_owner }} (IT: {{ app.it_owner }})</small>
                 </p>
 
                 <hr>
 
-                <h6>Environments</h6>
+                <h6>Prostředí</h6>
                 {% if app.environments.all %}
                 <ul class="list-group list-group-flush mb-3">
                     {% for env in app.environments.all %}
@@ -29,10 +35,10 @@
                     {% endfor %}
                 </ul>
                 {% else %}
-                <p class="text-muted small">No environments defined.</p>
+                <p class="text-muted small">Žádná prostředí nedefinována.</p>
                 {% endif %}
 
-                <h6>Technologies</h6>
+                <h6>Technologie</h6>
                 {% if app.technologies.all %}
                 <div class="d-flex flex-wrap gap-2">
                     {% for tech in app.technologies.all %}
@@ -42,15 +48,18 @@
                     {% endfor %}
                 </div>
                 {% else %}
-                <p class="text-muted small">No technologies defined.</p>
+                <p class="text-muted small">Žádné technologie nedefinovány.</p>
                 {% endif %}
+            </div>
+            <div class="card-footer text-end">
+                <a href="{% url 'application_detail' app.pk %}" class="btn btn-sm btn-outline-primary">Zobrazit detaily</a>
             </div>
         </div>
     </div>
     {% empty %}
     <div class="col-12">
         <div class="alert alert-info" role="alert">
-            No applications found.
+            Nebyly nalezeny žádné aplikace.
         </div>
     </div>
     {% endfor %}
