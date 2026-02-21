@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Applications</h2>
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for app in applications %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">{{ app.name }}</h5>
+                <span class="badge bg-primary">{{ app.app_type }}</span>
+            </div>
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">{{ app.domain }}</h6>
+                <p class="card-text">
+                    <small><strong>Lifecycle:</strong> {{ app.lifecycle }} | <strong>Criticality:</strong> {{ app.criticality }}</small><br>
+                    <small><strong>Owner:</strong> {{ app.business_owner }} (IT: {{ app.it_owner }})</small>
+                </p>
+
+                <hr>
+
+                <h6>Environments</h6>
+                {% if app.environments.all %}
+                <ul class="list-group list-group-flush mb-3">
+                    {% for env in app.environments.all %}
+                    <li class="list-group-item px-0 py-1">
+                        {{ env.env_type }} - {{ env.region }} <span class="text-muted">({{ env.hosting }})</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted small">No environments defined.</p>
+                {% endif %}
+
+                <h6>Technologies</h6>
+                {% if app.technologies.all %}
+                <div class="d-flex flex-wrap gap-2">
+                    {% for tech in app.technologies.all %}
+                    <span class="badge bg-secondary">{{ tech.stack }}</span>
+                    <span class="badge bg-info text-dark">{{ tech.database }}</span>
+                    <span class="badge bg-light text-dark border">{{ tech.runtime }}</span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted small">No technologies defined.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info" role="alert">
+            No applications found.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,158 @@
+{
+  "applications": [
+    {
+      "name": "CoreBanking-Alpha",
+      "app_type": "Core",
+      "domain": "Core Banking",
+      "criticality": "Critical",
+      "lifecycle": "Active",
+      "business_owner": "Jan Novak",
+      "it_owner": "Petr Svoboda",
+      "vendor": "In-house",
+      "environments": [
+        {"env_type": "PROD", "region": "EU-Central", "hosting": "On-prem"},
+        {"env_type": "UAT", "region": "EU-Central", "hosting": "On-prem"}
+      ],
+      "technologies": [
+        {"stack": "Java Spring Boot", "database": "Oracle DB", "runtime": "JVM 17", "vendor_product": ""}
+      ],
+      "capabilities": [
+        {"name": "Account Management", "description": "Správa klientských účtů a zůstatků."},
+        {"name": "Transaction Processing", "description": "Zpracování vnitrobankovních transakcí."}
+      ],
+      "tech_debts": [
+        {"description": "Zastaralý modul pro generování denních uzávěrek, nutný přepis do konce roku."}
+      ],
+      "risks": [
+        {"description": "Single point of failure v replikaci hlavní databáze.", "severity": "High"}
+      ]
+    },
+    {
+      "name": "MobileBanking-App",
+      "app_type": "Satelit",
+      "domain": "Digital Channels",
+      "criticality": "High",
+      "lifecycle": "Active",
+      "business_owner": "Eva Kucerova",
+      "it_owner": "Lukas Maly",
+      "vendor": "AppDev Solutions",
+      "environments": [
+        {"env_type": "PROD", "region": "EU-West", "hosting": "Cloud"},
+        {"env_type": "DEV", "region": "EU-West", "hosting": "Cloud"}
+      ],
+      "technologies": [
+        {"stack": "React Native", "database": "PostgreSQL", "runtime": "Node.js", "vendor_product": ""}
+      ],
+      "capabilities": [
+        {"name": "Mobile Payments", "description": "Zadávání plateb přes mobilní aplikaci."}
+      ],
+      "tech_debts": [
+        {"description": "Neoptimalizované API volání při načítání historie transakcí."}
+      ],
+      "risks": [
+        {"description": "Závislost na externím dodavateli pro kritické security patche.", "severity": "Medium"}
+      ]
+    },
+    {
+      "name": "FraudGuard-Pro",
+      "app_type": "Core",
+      "domain": "Security & Risk",
+      "criticality": "Critical",
+      "lifecycle": "Active",
+      "business_owner": "Tomas Hruby",
+      "it_owner": "Martin Cerny",
+      "vendor": "SecureBank Inc.",
+      "environments": [
+        {"env_type": "PROD", "region": "EU-Central", "hosting": "On-prem"}
+      ],
+      "technologies": [
+        {"stack": "Python FastAPI", "database": "MongoDB", "runtime": "Python 3.11", "vendor_product": "FraudAnalyzer v4"}
+      ],
+      "capabilities": [
+        {"name": "Real-time Fraud Detection", "description": "Vyhodnocování podezřelých transakcí v reálném čase."}
+      ],
+      "tech_debts": [],
+      "risks": []
+    },
+    {
+      "name": "CRM-Salesforce",
+      "app_type": "Satelit",
+      "domain": "Customer Relations",
+      "criticality": "Medium",
+      "lifecycle": "Active",
+      "business_owner": "Jana Dvorakova",
+      "it_owner": "Michal Kriz",
+      "vendor": "Salesforce",
+      "environments": [
+        {"env_type": "PROD", "region": "Global", "hosting": "Cloud"}
+      ],
+      "technologies": [
+        {"stack": "Apex", "database": "Salesforce DB", "runtime": "Salesforce Platform", "vendor_product": "Salesforce Financial Services Cloud"}
+      ],
+      "capabilities": [
+        {"name": "Client 360 View", "description": "Kompletní přehled o klientovi a jeho produktech."}
+      ],
+      "tech_debts": [
+        {"description": "Příliš mnoho custom polí zhoršuje výkon reportingu."}
+      ],
+      "risks": [
+        {"description": "Riziko úniku citlivých klientských dat (GDPR) při špatném nastavení rolí.", "severity": "High"}
+      ]
+    },
+    {
+      "name": "HR-Portal",
+      "app_type": "Satelit",
+      "domain": "Internal Operations",
+      "criticality": "Low",
+      "lifecycle": "Legacy",
+      "business_owner": "Petra Bila",
+      "it_owner": "Karel Zeleny",
+      "vendor": "In-house",
+      "environments": [
+        {"env_type": "PROD", "region": "CZ", "hosting": "On-prem"}
+      ],
+      "technologies": [
+        {"stack": "PHP", "database": "MySQL", "runtime": "Apache", "vendor_product": ""}
+      ],
+      "capabilities": [
+        {"name": "Leave Management", "description": "Správa dovolených zaměstnanců."}
+      ],
+      "tech_debts": [
+        {"description": "Běží na nepodporované verzi PHP."}
+      ],
+      "risks": [
+        {"description": "Bezpečnostní zranitelnosti kvůli starému tech stacku.", "severity": "Medium"}
+      ]
+    }
+  ],
+  "integrations": [
+    {
+      "source_app": "MobileBanking-App",
+      "target_app": "CoreBanking-Alpha",
+      "integration_type": "API",
+      "volume": 250000,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "CoreBanking-Alpha",
+      "target_app": "FraudGuard-Pro",
+      "integration_type": "Message",
+      "volume": 500000,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "CRM-Salesforce",
+      "target_app": "CoreBanking-Alpha",
+      "integration_type": "API",
+      "volume": 15000,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "HR-Portal",
+      "target_app": "CoreBanking-Alpha",
+      "integration_type": "File",
+      "volume": 1,
+      "data_sensitivity": "Medium"
+    }
+  ]
+}

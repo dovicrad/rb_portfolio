@@ -1,0 +1,63 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+
+package "Applications App" {
+  class Application {
+    - nazev: String
+    - typ: String
+    - domena: String
+    - kriticita: String
+    - zivotniCyklus: String
+    - businessOwner: String
+    - itOwner: String
+    - vendor: String
+  }
+
+  class Environment {
+    - typProstredi: String
+    - region: String
+    - hosting: String
+  }
+
+  class Technology {
+    - stack: String
+    - databaze: String
+    - runtime: String
+    - vendorProdukt: String
+  }
+
+  class Capability {
+    - nazev: String
+    - popis: String
+  }
+
+  class TechnologickyDluh {
+    - popis: String
+  }
+
+  class Riziko {
+    - popis: String
+    - zavaznost: String
+  }
+}
+
+package "Integrations App" {
+  class Integration {
+    - typIntegrace: String
+    - smer: String
+    - objemZprav: Integer
+    - citlivostDat: String
+  }
+}
+
+Application "1" *-- "0..*" Environment : běží v >
+Application "1" *-- "0..*" Technology : využívá >
+Application "1" *-- "0..*" Capability : poskytuje >
+Application "1" *-- "0..*" TechnologickyDluh : eviduje >
+Application "1" *-- "0..*" Riziko : čelí >
+
+Application "1" <-- "0..*" Integration : zdrojová <
+Application "1" <-- "0..*" Integration : cílová <
+
+@enduml
