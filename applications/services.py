@@ -1,14 +1,15 @@
-import openai
+from openai import OpenAI
 import os
 import logging
 from integrations.models import Integration
+from openai.types.responses import EasyInputMessageParam
 
 logger = logging.getLogger(__name__)
 
 class MermaidService:
     def __init__(self, application):
+        self.client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
         self.application = application
-        self.client = openai.OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 
     def generate_diagram(self):
         """
@@ -60,17 +61,20 @@ class MermaidService:
         """
         try:
             logger.debug(f"Sending prompt to OpenAI: {prompt}")
-            response = self.client.chat.completions.create(
-                model="gpt-3.5-turbo",
-                messages=[
-                    {"role": "system", "content": "You are an expert in Mermaid JS diagrams. Output ONLY the Mermaid code, no markdown formatting, no explanations."},
-                    {"role": "user", "content": prompt}
-                ]
+
+            messages: list[EasyInputMessageParam] = [
+                {"role": "system", "content": "You are an expert in Mermaid JS diagrams."},
+                {"role": "user", "content": prompt},
+            ]
+
+            response = self.client.responses.create(
+                model="gpt-4.1-mini",
+                input=messages,
             )
-            result = response.choices[0].message.content.strip()
+
+            result = response.output_text.strip()
             logger.debug(f"Received response from OpenAI: {result}")
             return result
         except Exception as e:
             logger.error(f"Error calling OpenAI API: {e}")
-            # In a real service, you might want to raise a custom exception here
             return str(e)
