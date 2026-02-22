@@ -4,72 +4,146 @@
 
 {% block content %}
 <div class="container mt-4">
-    <h2 class="mb-4">Aplikace</h2>
-    <div class="row row-cols-1 row-cols-md-2 g-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark mb-0">Přehled aplikací</h2>
+        <span class="badge bg-secondary">{{ applications.count }} aplikací</span>
+    </div>
+
+    <!-- Search & Filter Section -->
+    <div class="card mb-5 border-0 shadow-sm bg-light rounded-3">
+        <div class="card-body p-4">
+            <h5 class="card-title mb-3 fw-bold text-dark"><i class="bi bi-sliders me-2"></i>Filtrování a vyhledávání</h5>
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <label for="search" class="form-label small text-uppercase fw-bold text-muted">Hledat</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control border-start-0 ps-0" id="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Název aplikace...">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label for="app_type" class="form-label small text-uppercase fw-bold text-muted">Typ</label>
+                    <select class="form-select" id="app_type" name="app_type">
+                        <option value="">Všechny typy</option>
+                        {% for type in app_types %}
+                        <option value="{{ type }}" {% if request.GET.app_type == type %}selected{% endif %}>{{ type }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="domain" class="form-label small text-uppercase fw-bold text-muted">Doména</label>
+                    <select class="form-select" id="domain" name="domain">
+                        <option value="">Všechny domény</option>
+                        {% for dom in domains %}
+                        <option value="{{ dom }}" {% if request.GET.domain == dom %}selected{% endif %}>{{ dom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="criticality" class="form-label small text-uppercase fw-bold text-muted">Kritičnost</label>
+                    <select class="form-select" id="criticality" name="criticality">
+                        <option value="">Vše</option>
+                        {% for crit in criticalities %}
+                        <option value="{{ crit }}" {% if request.GET.criticality == crit %}selected{% endif %}>{{ crit }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="lifecycle" class="form-label small text-uppercase fw-bold text-muted">Životní cyklus</label>
+                    <select class="form-select" id="lifecycle" name="lifecycle">
+                        <option value="">Vše</option>
+                        {% for life in lifecycles %}
+                        <option value="{{ life }}" {% if request.GET.lifecycle == life %}selected{% endif %}>{{ life }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-12 text-end mt-4">
+                    <a href="{% url 'applications_home' %}" class="btn btn-outline-secondary me-2">
+                        <i class="bi bi-x-circle me-1"></i> Vymazat filtry
+                    </a>
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-funnel me-1"></i> Filtrovat
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Applications Grid -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         {% for app in applications %}
         <div class="col">
-            <div class="card h-100 shadow-sm">
-                <div class="card-header bg-white d-flex justify-content-between align-items-center border-bottom-0 pt-3">
-                    <h5 class="card-title mb-0">
-                        <a href="{% url 'application_detail' app.pk %}" class="text-decoration-none text-dark fw-bold">
-                            {{ app.name }}
-                        </a>
-                    </h5>
-                    <span class="badge bg-warning text-dark">{{ app.app_type }}</span>
-                </div>
-                <div class="card-body pt-2">
-                    <h6 class="card-subtitle mb-3 text-muted">{{ app.domain }}</h6>
-                    <p class="card-text small mb-3">
-                        <span class="me-3"><i class="bi bi-arrow-repeat"></i> <strong>Životní cyklus:</strong> {{ app.lifecycle }}</span>
-                        <span><i class="bi bi-exclamation-triangle"></i> <strong>Kritičnost:</strong> {{ app.criticality }}</span>
-                    </p>
-                    <p class="card-text small text-muted mb-3">
-                        <strong>Vlastník:</strong> {{ app.business_owner }} (IT: {{ app.it_owner }})
-                    </p>
-
-                    <hr class="my-2">
-
-                    <div class="mb-2">
-                        <small class="text-uppercase text-muted fw-bold" style="font-size: 0.7rem;">Prostředí</small>
-                        {% if app.environments.all %}
-                        <ul class="list-unstyled mb-0 mt-1 small">
-                            {% for env in app.environments.all %}
-                            <li class="mb-1">
-                                <span class="badge bg-light text-dark border">{{ env.env_type }}</span> {{ env.region }} <span class="text-muted">({{ env.hosting }})</span>
-                            </li>
-                            {% endfor %}
-                        </ul>
+            <div class="card h-100 border shadow-sm hover-lift" style="transition: transform 0.2s;">
+                <div class="card-body position-relative">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title fw-bold mb-0 text-truncate" title="{{ app.name }}">
+                            <a href="{% url 'application_detail' app.pk %}" class="text-decoration-none text-dark stretched-link">
+                                {{ app.name }}
+                            </a>
+                        </h5>
+                        {% if app.app_type == 'Core' %}
+                            <span class="badge bg-primary rounded-pill">{{ app.app_type }}</span>
                         {% else %}
-                        <p class="text-muted small mb-0 mt-1">Žádná prostředí nedefinována.</p>
+                            <span class="badge bg-secondary rounded-pill">{{ app.app_type }}</span>
                         {% endif %}
                     </div>
 
-                    <div>
-                        <small class="text-uppercase text-muted fw-bold" style="font-size: 0.7rem;">Technologie</small>
-                        {% if app.technologies.all %}
-                        <div class="d-flex flex-wrap gap-1 mt-1">
-                            {% for tech in app.technologies.all %}
-                            <span class="badge bg-dark" style="font-size: 0.7rem;">{{ tech.stack }}</span>
-                            <span class="badge bg-warning text-dark" style="font-size: 0.7rem;">{{ tech.database }}</span>
-                            {% endfor %}
+                    <h6 class="card-subtitle mb-3 text-muted small text-uppercase">{{ app.domain }}</h6>
+
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-1 small">
+                            <i class="bi bi-activity me-2 text-muted"></i>
+                            <span class="text-muted me-1">Stav:</span>
+                            <span class="fw-medium">{{ app.lifecycle }}</span>
                         </div>
-                        {% else %}
-                        <p class="text-muted small mb-0 mt-1">Žádné technologie nedefinovány.</p>
-                        {% endif %}
+                        <div class="d-flex align-items-center small">
+                            <i class="bi bi-shield-exclamation me-2 text-muted"></i>
+                            <span class="text-muted me-1">Kritičnost:</span>
+                            <span class="fw-medium">{{ app.criticality }}</span>
+                        </div>
                     </div>
-                </div>
-                <div class="card-footer bg-white border-top-0 text-end pb-3">
-                    <a href="{% url 'application_detail' app.pk %}" class="btn btn-sm btn-outline-dark">Zobrazit detaily</a>
+
+                    <div class="p-2 bg-light rounded-3 mb-3">
+                        <div class="d-flex align-items-center small text-muted">
+                            <i class="bi bi-person-circle me-2"></i>
+                            <span class="me-1">Vlastník:</span>
+                            <span class="text-truncate fw-medium">{{ app.business_owner }}</span>
+                        </div>
+                    </div>
+
+                    <div class="border-top pt-3 mt-auto">
+                        <small class="text-uppercase text-muted fw-bold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Technologie</small>
+                        <div class="d-flex flex-wrap gap-1 mt-2">
+                            {% for tech in app.technologies.all|slice:":3" %}
+                            <span class="badge bg-white text-dark border" style="font-weight: normal;">{{ tech.stack }}</span>
+                            {% empty %}
+                            <span class="text-muted small fst-italic">Nespecifikováno</span>
+                            {% endfor %}
+                            {% if app.technologies.count > 3 %}
+                            <span class="badge bg-light text-muted border">+{{ app.technologies.count|add:"-3" }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
         {% empty %}
         <div class="col-12">
-            <div class="alert alert-info shadow-sm" role="alert">
-                Nebyly nalezeny žádné aplikace.
+            <div class="alert alert-warning d-flex align-items-center shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2"></i>
+                <div>
+                    Nebyly nalezeny žádné aplikace odpovídající zadaným kritériím. Zkuste upravit filtry.
+                </div>
             </div>
         </div>
         {% endfor %}
     </div>
 </div>
+
+<style>
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    }
+</style>
 {% endblock %}
