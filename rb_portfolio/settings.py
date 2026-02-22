@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'applications',
     'dashboard',
     'integrations',
+    'q_and_a'
 ]
 
 MIDDLEWARE = [

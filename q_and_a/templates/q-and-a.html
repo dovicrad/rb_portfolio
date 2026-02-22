@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Asistent{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">AI Asistent</h1>
+            <p class="lead">Zeptejte se na cokoliv ohledně portfolia aplikací.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white fw-bold">
+                    Chat
+                </div>
+                <div class="card-body" id="chat-window" style="height: 400px; overflow-y: auto; background-color: #f8f9fa;">
+                    <!-- Chat messages will appear here -->
+                    <div class="d-flex justify-content-start mb-3">
+                        <div class="p-3 bg-light border rounded shadow-sm" style="max-width: 80%;">
+                            Dobrý den! Jsem váš AI asistent. Jak vám mohu pomoci s informacemi o aplikacích?
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white">
+                    <form id="chat-form" class="d-flex">
+                        {% csrf_token %}
+                        <input type="text" id="user-input" class="form-control me-2" placeholder="Napište svou otázku..." required>
+                        <button type="submit" class="btn btn-primary">Odeslat</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('chat-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const userInput = document.getElementById('user-input');
+        const message = userInput.value.trim();
+        if (!message) return;
+
+        const chatWindow = document.getElementById('chat-window');
+        const userMsgDiv = document.createElement('div');
+        userMsgDiv.className = 'd-flex justify-content-end mb-3';
+        userMsgDiv.innerHTML = `<div class="p-3 bg-primary text-white rounded shadow-sm" style="max-width: 80%;">${message}</div>`;
+        chatWindow.appendChild(userMsgDiv);
+        
+        userInput.value = '';
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'd-flex justify-content-start mb-3';
+        loadingDiv.id = 'loading-indicator';
+        loadingDiv.innerHTML = `<div class="p-3 bg-light border rounded shadow-sm" style="max-width: 80%;"><div class="spinner-border spinner-border-sm text-primary" role="status"></div> Přemýšlím...</div>`;
+        chatWindow.appendChild(loadingDiv);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+
+        fetch(window.location.href, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ question: message })
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('loading-indicator').remove();
+            const botMsgDiv = document.createElement('div');
+            botMsgDiv.className = 'd-flex justify-content-start mb-3';
+            botMsgDiv.innerHTML = `<div class="p-3 bg-light border rounded shadow-sm" style="max-width: 80%;">${data.answer}</div>`;
+            chatWindow.appendChild(botMsgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('loading-indicator').remove();
+            const errorMsgDiv = document.createElement('div');
+            errorMsgDiv.className = 'd-flex justify-content-start mb-3';
+            errorMsgDiv.innerHTML = `<div class="p-3 bg-danger text-white rounded shadow-sm" style="max-width: 80%;">Došlo k chybě. Zkuste to prosím znovu.</div>`;
+            chatWindow.appendChild(errorMsgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        });
+    });
+</script>
+{% endblock %}

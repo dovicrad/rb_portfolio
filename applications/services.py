@@ -20,22 +20,25 @@ class MermaidService:
         context = self._gather_context()
         logger.debug(f"Context gathered: {context}")
 
-        prompt = f"Create a simple Mermaid flowchart LR diagram for the following integrations. Center node is {self.application.name}. \n{context}"
+        prompt = f"Create a simple Mermaid flowchart LR diagram for the following integrations. Center node is {self.application.name}. Return ONLY the mermaid code. Do not include markdown formatting.\n{context}"
         mermaid_code = self._call_openai(prompt)
 
-        # Validation step
-        logger.info("Validating generated Mermaid code...")
-        validation_prompt = f"Check if this Mermaid code is valid syntactically. If yes, return 'VALID'. If no, return the corrected code ONLY.\n\n{mermaid_code}"
-        validation_response = self._call_openai(validation_prompt)
+        return self._clean_mermaid_code(mermaid_code)
 
-        final_code = mermaid_code
-        if validation_response != "VALID":
-            logger.warning("Initial Mermaid code was invalid. Using corrected version.")
-            final_code = validation_response
-        else:
-            logger.info("Initial Mermaid code is valid.")
-
-        return final_code
+    def _clean_mermaid_code(self, code):
+        """
+        Removes markdown formatting from the Mermaid code.
+        """
+        cleaned_code = code.strip()
+        if cleaned_code.startswith("```mermaid"):
+            cleaned_code = cleaned_code[10:]
+        elif cleaned_code.startswith("```"):
+            cleaned_code = cleaned_code[3:]
+        
+        if cleaned_code.endswith("```"):
+            cleaned_code = cleaned_code[:-3]
+            
+        return cleaned_code.strip()
 
     def _gather_context(self):
         """

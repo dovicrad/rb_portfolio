@@ -69,6 +69,9 @@
                     <li class="nav-item">
                         <a class="nav-link {% if 'application' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'applications_home' %}">Aplikace</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'q_and_a_home' %}active{% endif %}" href="{% url 'q_and_a_home' %}">AI Asistent</a>
+                    </li>
                 </ul>
             </div>
         </div>
