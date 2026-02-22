@@ -2,61 +2,245 @@
 
 {% block content %}
 <div class="container mt-4">
-    <h1 class="mb-4">Přehled</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2 text-dark">Přehled portfolia</h1>
+    </div>
 
+    <!-- KPI Cards Row -->
     <div class="row mb-4">
         <div class="col-md-3">
-            <div class="card text-white bg-primary mb-3 h-100 shadow-sm">
-                <div class="card-header border-0">Celkem aplikací</div>
+            <div class="card border shadow-sm h-100" style="background: linear-gradient(135deg, #f7d117 0%, #ffc107 100%); color: black;">
                 <div class="card-body">
-                    <h2 class="card-title display-4">{{ total_apps }}</h2>
+                    <h6 class="card-subtitle mb-2 text-dark-50 text-uppercase small fw-bold">Celkem aplikací</h6>
+                    <h2 class="card-title display-4 fw-bold mb-0">{{ total_apps }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border shadow-sm h-100 bg-white">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted text-uppercase small fw-bold">Kritické aplikace</h6>
+                    <h2 class="card-title display-6 fw-bold mb-0 text-danger">
+                        {{ critical_apps_count }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border shadow-sm h-100 bg-white">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted text-uppercase small fw-bold">Cloud prostředí</h6>
+                    <h2 class="card-title display-6 fw-bold mb-0 text-info">
+                         {{ cloud_envs_count }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border shadow-sm h-100 bg-white">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted text-uppercase small fw-bold">Technologický dluh</h6>
+                    <h2 class="card-title display-6 fw-bold mb-0 text-warning">
+                         {{ tech_debt_count }}
+                    </h2>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Charts Row -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-4">
+            <div class="card border shadow-sm h-100">
+                <div class="card-header bg-white border-bottom pt-4 px-4">
+                    <h5 class="card-title fw-bold mb-0">Rozložení kritičnosti</h5>
+                </div>
+                <div class="card-body px-4 pb-4">
+                    <div style="height: 300px; position: relative;">
+                        <canvas id="criticalityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card border shadow-sm h-100">
+                <div class="card-header bg-white border-bottom pt-4 px-4">
+                    <h5 class="card-title fw-bold mb-0">Hosting prostředí</h5>
+                </div>
+                <div class="card-body px-4 pb-4">
+                    <div style="height: 300px; position: relative;">
+                        <canvas id="hostingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Lists Row -->
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-header bg-white fw-bold">Aplikace podle typu</div>
-                <ul class="list-group list-group-flush">
-                    {% for item in apps_by_type %}
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        {{ item.app_type }}
-                        <span class="badge bg-primary rounded-pill">{{ item.count }}</span>
-                    </li>
-                    {% endfor %}
-                </ul>
+            <div class="card border shadow-sm h-100">
+                <div class="card-header bg-white border-bottom pt-4 px-4">
+                    <h5 class="card-title fw-bold mb-0">Podle typu</h5>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for item in apps_by_type %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3 border-bottom">
+                            <span class="fw-medium">{{ item.app_type }}</span>
+                            <span class="badge rounded-pill bg-warning text-dark fw-bold px-3 py-2">{{ item.count }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
             </div>
         </div>
 
         <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-header bg-white fw-bold">Aplikace podle kritičnosti</div>
-                <ul class="list-group list-group-flush">
-                    {% for item in apps_by_criticality %}
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        {{ item.criticality }}
-                        <span class="badge bg-danger rounded-pill">{{ item.count }}</span>
-                    </li>
-                    {% endfor %}
-                </ul>
+            <div class="card border shadow-sm h-100">
+                <div class="card-header bg-white border-bottom pt-4 px-4">
+                    <h5 class="card-title fw-bold mb-0">Podle kritičnosti</h5>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for item in apps_by_criticality %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3 border-bottom">
+                            <span class="fw-medium">{{ item.criticality }}</span>
+                            {% if item.criticality == 'Critical' or item.criticality == 'High' %}
+                                <span class="badge rounded-pill bg-danger bg-opacity-10 text-danger fw-bold px-3 py-2">{{ item.count }}</span>
+                            {% else %}
+                                <span class="badge rounded-pill bg-light text-dark fw-bold px-3 py-2">{{ item.count }}</span>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
             </div>
         </div>
 
         <div class="col-md-4 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-header bg-white fw-bold">Aplikace podle domény</div>
-                <ul class="list-group list-group-flush">
-                    {% for item in apps_by_domain %}
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        {{ item.domain }}
-                        <span class="badge bg-info text-dark rounded-pill">{{ item.count }}</span>
-                    </li>
-                    {% endfor %}
-                </ul>
+            <div class="card border shadow-sm h-100">
+                <div class="card-header bg-white border-bottom pt-4 px-4">
+                    <h5 class="card-title fw-bold mb-0">Podle domény</h5>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for item in apps_by_domain %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3 border-bottom">
+                            <span class="fw-medium">{{ item.domain }}</span>
+                            <span class="badge rounded-pill bg-light text-dark fw-bold px-3 py-2">{{ item.count }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Common Chart Options
+        Chart.defaults.font.family = "'Segoe UI', 'Helvetica Neue', 'Arial', sans-serif";
+        Chart.defaults.color = '#000';
+
+        // Data for Criticality Chart
+        const criticalityData = {
+            labels: [{% for item in apps_by_criticality %}"{{ item.criticality }}",{% endfor %}],
+            datasets: [{
+                data: [{% for item in apps_by_criticality %}{{ item.count }},{% endfor %}],
+                backgroundColor: [
+                    '#f7d117', // RB Yellow
+                    '#000000', // Black
+                    '#d3d3d3', // Light Gray
+                    '#808080', // Gray
+                    '#a9a9a9', // Dark Gray
+                ],
+                borderWidth: 1,
+                borderColor: '#ffffff',
+                hoverOffset: 4
+            }]
+        };
+
+        // Data for Hosting Chart
+        const hostingData = {
+            labels: [{% for item in envs_by_hosting %}"{{ item.hosting }}",{% endfor %}],
+            datasets: [{
+                label: 'Počet prostředí',
+                data: [{% for item in envs_by_hosting %}{{ item.count }},{% endfor %}],
+                backgroundColor: [
+                    '#f7d117', // RB Yellow
+                    '#000000', // Black
+                    '#808080', // Gray
+                ],
+                borderRadius: 4,
+                barThickness: 40
+            }]
+        };
+
+        // Render Criticality Chart
+        const ctxCriticality = document.getElementById('criticalityChart').getContext('2d');
+        new Chart(ctxCriticality, {
+            type: 'doughnut',
+            data: criticalityData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            usePointStyle: true,
+                            padding: 20,
+                            boxWidth: 8,
+                            color: '#000'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Render Hosting Chart
+        const ctxHosting = document.getElementById('hostingChart').getContext('2d');
+        new Chart(ctxHosting, {
+            type: 'bar',
+            data: hostingData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            borderDash: [5, 5],
+                            drawBorder: false,
+                            color: '#e0e0e0'
+                        },
+                        ticks: {
+                            stepSize: 1,
+                            color: '#000'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#000'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    });
+</script>
 {% endblock %}
