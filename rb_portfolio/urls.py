@@ -29,6 +29,8 @@ urlpatterns = [
 
     path('q-and-a/', include("q_and_a.urls")),
 
+    path('integrations/', include("integrations.urls")),
+
     # redirect from "/" to "/dashboard"
     path('', RedirectView.as_view(url='dashboard/', permanent=True)),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
