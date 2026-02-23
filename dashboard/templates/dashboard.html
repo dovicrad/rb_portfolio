@@ -29,9 +29,9 @@
         <div class="col-md-3">
             <div class="card border shadow-sm h-100 bg-white">
                 <div class="card-body">
-                    <h6 class="card-subtitle mb-2 text-muted text-uppercase small fw-bold">Cloud prostředí</h6>
+                    <h6 class="card-subtitle mb-2 text-muted text-uppercase small fw-bold">Počet rizik</h6>
                     <h2 class="card-title display-6 fw-bold mb-0 text-info">
-                         {{ cloud_envs_count }}
+                         {{ risk_count }}
                     </h2>
                 </div>
             </div>
@@ -65,7 +65,7 @@
         <div class="col-md-6 mb-4">
             <div class="card border shadow-sm h-100">
                 <div class="card-header bg-white border-bottom pt-4 px-4">
-                    <h5 class="card-title fw-bold mb-0">Hosting prostředí</h5>
+                    <h5 class="card-title fw-bold mb-0">Hosting aplikací</h5>
                 </div>
                 <div class="card-body px-4 pb-4">
                     <div style="height: 300px; position: relative;">
@@ -167,10 +167,10 @@
 
         // Data for Hosting Chart
         const hostingData = {
-            labels: [{% for item in envs_by_hosting %}"{{ item.hosting }}",{% endfor %}],
+            labels: [{% for item in apps_by_hosting %}"{{ item.hosting }}",{% endfor %}],
             datasets: [{
-                label: 'Počet prostředí',
-                data: [{% for item in envs_by_hosting %}{{ item.count }},{% endfor %}],
+                label: 'Počet aplikací',
+                data: [{% for item in apps_by_hosting %}{{ item.count }},{% endfor %}],
                 backgroundColor: [
                     '#f7d117', // RB Yellow
                     '#000000', // Black
