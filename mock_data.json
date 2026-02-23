@@ -1,157 +1,2258 @@
 {
   "applications": [
     {
-      "name": "CoreBanking-Alpha",
+      "name": "CoreBanking-Engine",
       "app_type": "Core",
       "domain": "Core Banking",
-      "criticality": "Critical",
-      "lifecycle": "Active",
-      "business_owner": "Jan Novak",
-      "it_owner": "Petr Svoboda",
+      "criticality": "High",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_CoreBanking_Engine",
+      "it_owner": "IT_CoreBanking_Engine",
       "vendor": "In-house",
       "environments": [
-        {"env_type": "PROD", "region": "EU-Central", "hosting": "On-prem"},
-        {"env_type": "UAT", "region": "EU-Central", "hosting": "On-prem"}
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
       ],
       "technologies": [
-        {"stack": "Java Spring Boot", "database": "Oracle DB", "runtime": "JVM 17", "vendor_product": ""}
+        {
+          "stack": ".NET Core",
+          "database": "MS SQL",
+          "runtime": ".NET 8",
+          "vendor_product": ""
+        }
       ],
       "capabilities": [
-        {"name": "Account Management", "description": "Správa klientských účtů a zůstatků."},
-        {"name": "Transaction Processing", "description": "Zpracování vnitrobankovních transakcí."}
+        {
+          "name": "CoreBanking-Engine Capability",
+          "description": "Business function handled by CoreBanking-Engine"
+        }
       ],
       "tech_debts": [
-        {"description": "Zastaralý modul pro generování denních uzávěrek, nutný přepis do konce roku."}
+        {
+          "description": "Legacy components requiring modernization."
+        }
       ],
       "risks": [
-        {"description": "Single point of failure v replikaci hlavní databáze.", "severity": "High"}
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "High"
+        }
+      ]
+    },
+    {
+      "name": "Payments-Hub",
+      "app_type": "Core",
+      "domain": "Treasury",
+      "criticality": "High",
+      "lifecycle": "Active",
+      "business_owner": "Owner_Payments_Hub",
+      "it_owner": "IT_Payments_Hub",
+      "vendor": "In-house",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Payments-Hub Capability",
+          "description": "Business function handled by Payments-Hub"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "CardProcessing-System",
+      "app_type": "Core",
+      "domain": "Data & Analytics",
+      "criticality": "Critical",
+      "lifecycle": "Active",
+      "business_owner": "Owner_CardProcessing_System",
+      "it_owner": "IT_CardProcessing_System",
+      "vendor": "TCS",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "CardProcessing-System Capability",
+          "description": "Business function handled by CardProcessing-System"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "LoanOrigination-Service",
+      "app_type": "Satelit",
+      "domain": "Core Banking",
+      "criticality": "Critical",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_LoanOrigination_Service",
+      "it_owner": "IT_LoanOrigination_Service",
+      "vendor": "Capgemini",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Python FastAPI",
+          "database": "MongoDB",
+          "runtime": "Python 3.11",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "LoanOrigination-Service Capability",
+          "description": "Business function handled by LoanOrigination-Service"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "High"
+        }
+      ]
+    },
+    {
+      "name": "AML-Monitor",
+      "app_type": "Core",
+      "domain": "Payments",
+      "criticality": "High",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_AML_Monitor",
+      "it_owner": "IT_AML_Monitor",
+      "vendor": "Accenture",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Java Spring Boot",
+          "database": "Oracle DB",
+          "runtime": "JVM 17",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "AML-Monitor Capability",
+          "description": "Business function handled by AML-Monitor"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "KYC-Service",
+      "app_type": "Core",
+      "domain": "Payments",
+      "criticality": "Critical",
+      "lifecycle": "Legacy",
+      "business_owner": "Owner_KYC_Service",
+      "it_owner": "IT_KYC_Service",
+      "vendor": "TCS",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Angular",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "KYC-Service Capability",
+          "description": "Business function handled by KYC-Service"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "High"
+        }
+      ]
+    },
+    {
+      "name": "Customer360-Platform",
+      "app_type": "Satelit",
+      "domain": "Internal Operations",
+      "criticality": "High",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_Customer360_Platform",
+      "it_owner": "IT_Customer360_Platform",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Go",
+          "database": "Cassandra",
+          "runtime": "Go 1.22",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Customer360-Platform Capability",
+          "description": "Business function handled by Customer360-Platform"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "DigitalWallet",
+      "app_type": "Satelit",
+      "domain": "Payments",
+      "criticality": "Low",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_DigitalWallet",
+      "it_owner": "IT_DigitalWallet",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Python FastAPI",
+          "database": "MongoDB",
+          "runtime": "Python 3.11",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "DigitalWallet Capability",
+          "description": "Business function handled by DigitalWallet"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "Treasury-Management",
+      "app_type": "Core",
+      "domain": "Risk & Compliance",
+      "criticality": "Low",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_Treasury_Management",
+      "it_owner": "IT_Treasury_Management",
+      "vendor": "FinTech Ltd",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": ".NET Core",
+          "database": "MS SQL",
+          "runtime": ".NET 8",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Treasury-Management Capability",
+          "description": "Business function handled by Treasury-Management"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "TradeFinance-Core",
+      "app_type": "Satelit",
+      "domain": "Infrastructure",
+      "criticality": "Critical",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_TradeFinance_Core",
+      "it_owner": "IT_TradeFinance_Core",
+      "vendor": "TCS",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "TradeFinance-Core Capability",
+          "description": "Business function handled by TradeFinance-Core"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "CreditScoring-Engine",
+      "app_type": "Satelit",
+      "domain": "Security",
+      "criticality": "Medium",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_CreditScoring_Engine",
+      "it_owner": "IT_CreditScoring_Engine",
+      "vendor": "Accenture",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Angular",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "CreditScoring-Engine Capability",
+          "description": "Business function handled by CreditScoring-Engine"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
       ]
     },
     {
       "name": "MobileBanking-App",
       "app_type": "Satelit",
-      "domain": "Digital Channels",
-      "criticality": "High",
-      "lifecycle": "Active",
-      "business_owner": "Eva Kucerova",
-      "it_owner": "Lukas Maly",
-      "vendor": "AppDev Solutions",
+      "domain": "Wealth Management",
+      "criticality": "Medium",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_MobileBanking_App",
+      "it_owner": "IT_MobileBanking_App",
+      "vendor": "Salesforce",
       "environments": [
-        {"env_type": "PROD", "region": "EU-West", "hosting": "Cloud"},
-        {"env_type": "DEV", "region": "EU-West", "hosting": "Cloud"}
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
       ],
       "technologies": [
-        {"stack": "React Native", "database": "PostgreSQL", "runtime": "Node.js", "vendor_product": ""}
+        {
+          "stack": "Angular",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
       ],
       "capabilities": [
-        {"name": "Mobile Payments", "description": "Zadávání plateb přes mobilní aplikaci."}
+        {
+          "name": "MobileBanking-App Capability",
+          "description": "Business function handled by MobileBanking-App"
+        }
       ],
       "tech_debts": [
-        {"description": "Neoptimalizované API volání při načítání historie transakcí."}
+        {
+          "description": "Legacy components requiring modernization."
+        }
       ],
       "risks": [
-        {"description": "Závislost na externím dodavateli pro kritické security patche.", "severity": "Medium"}
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
       ]
     },
     {
-      "name": "FraudGuard-Pro",
+      "name": "InternetBanking-Portal",
       "app_type": "Core",
-      "domain": "Security & Risk",
+      "domain": "Risk & Compliance",
       "criticality": "Critical",
       "lifecycle": "Active",
-      "business_owner": "Tomas Hruby",
-      "it_owner": "Martin Cerny",
-      "vendor": "SecureBank Inc.",
+      "business_owner": "Owner_InternetBanking_Portal",
+      "it_owner": "IT_InternetBanking_Portal",
+      "vendor": "Salesforce",
       "environments": [
-        {"env_type": "PROD", "region": "EU-Central", "hosting": "On-prem"}
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
       ],
       "technologies": [
-        {"stack": "Python FastAPI", "database": "MongoDB", "runtime": "Python 3.11", "vendor_product": "FraudAnalyzer v4"}
+        {
+          "stack": "Go",
+          "database": "Cassandra",
+          "runtime": "Go 1.22",
+          "vendor_product": ""
+        }
       ],
       "capabilities": [
-        {"name": "Real-time Fraud Detection", "description": "Vyhodnocování podezřelých transakcí v reálném čase."}
+        {
+          "name": "InternetBanking-Portal Capability",
+          "description": "Business function handled by InternetBanking-Portal"
+        }
       ],
-      "tech_debts": [],
-      "risks": []
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "High"
+        }
+      ]
+    },
+    {
+      "name": "FraudDetection-Pro",
+      "app_type": "Core",
+      "domain": "Treasury",
+      "criticality": "Medium",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_FraudDetection_Pro",
+      "it_owner": "IT_FraudDetection_Pro",
+      "vendor": "FinTech Ltd",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Go",
+          "database": "Cassandra",
+          "runtime": "Go 1.22",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "FraudDetection-Pro Capability",
+          "description": "Business function handled by FraudDetection-Pro"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
     },
     {
       "name": "CRM-Salesforce",
       "app_type": "Satelit",
-      "domain": "Customer Relations",
+      "domain": "Risk & Compliance",
       "criticality": "Medium",
-      "lifecycle": "Active",
-      "business_owner": "Jana Dvorakova",
-      "it_owner": "Michal Kriz",
-      "vendor": "Salesforce",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_CRM_Salesforce",
+      "it_owner": "IT_CRM_Salesforce",
+      "vendor": "Accenture",
       "environments": [
-        {"env_type": "PROD", "region": "Global", "hosting": "Cloud"}
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
       ],
       "technologies": [
-        {"stack": "Apex", "database": "Salesforce DB", "runtime": "Salesforce Platform", "vendor_product": "Salesforce Financial Services Cloud"}
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
       ],
       "capabilities": [
-        {"name": "Client 360 View", "description": "Kompletní přehled o klientovi a jeho produktech."}
+        {
+          "name": "CRM-Salesforce Capability",
+          "description": "Business function handled by CRM-Salesforce"
+        }
       ],
       "tech_debts": [
-        {"description": "Příliš mnoho custom polí zhoršuje výkon reportingu."}
+        {
+          "description": "Legacy components requiring modernization."
+        }
       ],
       "risks": [
-        {"description": "Riziko úniku citlivých klientských dat (GDPR) při špatném nastavení rolí.", "severity": "High"}
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "DataLake-Platform",
+      "app_type": "Core",
+      "domain": "Risk & Compliance",
+      "criticality": "High",
+      "lifecycle": "Active",
+      "business_owner": "Owner_DataLake_Platform",
+      "it_owner": "IT_DataLake_Platform",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Python FastAPI",
+          "database": "MongoDB",
+          "runtime": "Python 3.11",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "DataLake-Platform Capability",
+          "description": "Business function handled by DataLake-Platform"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "BI-Analytics",
+      "app_type": "Satelit",
+      "domain": "Payments",
+      "criticality": "Critical",
+      "lifecycle": "Active",
+      "business_owner": "Owner_BI_Analytics",
+      "it_owner": "IT_BI_Analytics",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "BI-Analytics Capability",
+          "description": "Business function handled by BI-Analytics"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "RiskReporting-System",
+      "app_type": "Satelit",
+      "domain": "Internal Operations",
+      "criticality": "High",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_RiskReporting_System",
+      "it_owner": "IT_RiskReporting_System",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "RiskReporting-System Capability",
+          "description": "Business function handled by RiskReporting-System"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "Regulatory-Reporting",
+      "app_type": "Core",
+      "domain": "Wealth Management",
+      "criticality": "Critical",
+      "lifecycle": "Legacy",
+      "business_owner": "Owner_Regulatory_Reporting",
+      "it_owner": "IT_Regulatory_Reporting",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Angular",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Regulatory-Reporting Capability",
+          "description": "Business function handled by Regulatory-Reporting"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "High"
+        }
+      ]
+    },
+    {
+      "name": "CustomerNotifications",
+      "app_type": "Satelit",
+      "domain": "Core Banking",
+      "criticality": "Medium",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_CustomerNotifications",
+      "it_owner": "IT_CustomerNotifications",
+      "vendor": "Accenture",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Java Spring Boot",
+          "database": "Oracle DB",
+          "runtime": "JVM 17",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "CustomerNotifications Capability",
+          "description": "Business function handled by CustomerNotifications"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "DocumentManagement-System",
+      "app_type": "Core",
+      "domain": "Lending",
+      "criticality": "High",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_DocumentManagement_System",
+      "it_owner": "IT_DocumentManagement_System",
+      "vendor": "Capgemini",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Java Spring Boot",
+          "database": "Oracle DB",
+          "runtime": "JVM 17",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "DocumentManagement-System Capability",
+          "description": "Business function handled by DocumentManagement-System"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "BranchOperations-Core",
+      "app_type": "Core",
+      "domain": "Digital Channels",
+      "criticality": "High",
+      "lifecycle": "Legacy",
+      "business_owner": "Owner_BranchOperations_Core",
+      "it_owner": "IT_BranchOperations_Core",
+      "vendor": "Capgemini",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Java Spring Boot",
+          "database": "Oracle DB",
+          "runtime": "JVM 17",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "BranchOperations-Core Capability",
+          "description": "Business function handled by BranchOperations-Core"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "ATM-Switch",
+      "app_type": "Core",
+      "domain": "Lending",
+      "criticality": "High",
+      "lifecycle": "Active",
+      "business_owner": "Owner_ATM_Switch",
+      "it_owner": "IT_ATM_Switch",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Angular",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "ATM-Switch Capability",
+          "description": "Business function handled by ATM-Switch"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "High"
+        }
+      ]
+    },
+    {
+      "name": "POS-Gateway",
+      "app_type": "Satelit",
+      "domain": "Digital Channels",
+      "criticality": "High",
+      "lifecycle": "Legacy",
+      "business_owner": "Owner_POS_Gateway",
+      "it_owner": "IT_POS_Gateway",
+      "vendor": "FinTech Ltd",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Java Spring Boot",
+          "database": "Oracle DB",
+          "runtime": "JVM 17",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "POS-Gateway Capability",
+          "description": "Business function handled by POS-Gateway"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "High"
+        }
+      ]
+    },
+    {
+      "name": "WealthManagement-Platform",
+      "app_type": "Core",
+      "domain": "Security",
+      "criticality": "Critical",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_WealthManagement_Platform",
+      "it_owner": "IT_WealthManagement_Platform",
+      "vendor": "In-house",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "WealthManagement-Platform Capability",
+          "description": "Business function handled by WealthManagement-Platform"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "Investment-Advisor",
+      "app_type": "Satelit",
+      "domain": "Digital Channels",
+      "criticality": "Low",
+      "lifecycle": "Legacy",
+      "business_owner": "Owner_Investment_Advisor",
+      "it_owner": "IT_Investment_Advisor",
+      "vendor": "FinTech Ltd",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Python FastAPI",
+          "database": "MongoDB",
+          "runtime": "Python 3.11",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Investment-Advisor Capability",
+          "description": "Business function handled by Investment-Advisor"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
       ]
     },
     {
       "name": "HR-Portal",
-      "app_type": "Satelit",
-      "domain": "Internal Operations",
+      "app_type": "Core",
+      "domain": "Data & Analytics",
       "criticality": "Low",
-      "lifecycle": "Legacy",
-      "business_owner": "Petra Bila",
-      "it_owner": "Karel Zeleny",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_HR_Portal",
+      "it_owner": "IT_HR_Portal",
       "vendor": "In-house",
       "environments": [
-        {"env_type": "PROD", "region": "CZ", "hosting": "On-prem"}
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
       ],
       "technologies": [
-        {"stack": "PHP", "database": "MySQL", "runtime": "Apache", "vendor_product": ""}
+        {
+          "stack": "Python FastAPI",
+          "database": "MongoDB",
+          "runtime": "Python 3.11",
+          "vendor_product": ""
+        }
       ],
       "capabilities": [
-        {"name": "Leave Management", "description": "Správa dovolených zaměstnanců."}
+        {
+          "name": "HR-Portal Capability",
+          "description": "Business function handled by HR-Portal"
+        }
       ],
       "tech_debts": [
-        {"description": "Běží na nepodporované verzi PHP."}
+        {
+          "description": "Legacy components requiring modernization."
+        }
       ],
       "risks": [
-        {"description": "Bezpečnostní zranitelnosti kvůli starému tech stacku.", "severity": "Medium"}
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "Payroll-System",
+      "app_type": "Satelit",
+      "domain": "Internal Operations",
+      "criticality": "High",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_Payroll_System",
+      "it_owner": "IT_Payroll_System",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Python FastAPI",
+          "database": "MongoDB",
+          "runtime": "Python 3.11",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Payroll-System Capability",
+          "description": "Business function handled by Payroll-System"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "VendorManagement",
+      "app_type": "Satelit",
+      "domain": "Security",
+      "criticality": "Low",
+      "lifecycle": "Active",
+      "business_owner": "Owner_VendorManagement",
+      "it_owner": "IT_VendorManagement",
+      "vendor": "Accenture",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Go",
+          "database": "Cassandra",
+          "runtime": "Go 1.22",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "VendorManagement Capability",
+          "description": "Business function handled by VendorManagement"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "IT-ServiceDesk",
+      "app_type": "Satelit",
+      "domain": "Digital Channels",
+      "criticality": "Low",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_IT_ServiceDesk",
+      "it_owner": "IT_IT_ServiceDesk",
+      "vendor": "In-house",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": ".NET Core",
+          "database": "MS SQL",
+          "runtime": ".NET 8",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "IT-ServiceDesk Capability",
+          "description": "Business function handled by IT-ServiceDesk"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "API-Gateway",
+      "app_type": "Core",
+      "domain": "Infrastructure",
+      "criticality": "High",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_API_Gateway",
+      "it_owner": "IT_API_Gateway",
+      "vendor": "Capgemini",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Go",
+          "database": "Cassandra",
+          "runtime": "Go 1.22",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "API-Gateway Capability",
+          "description": "Business function handled by API-Gateway"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "Identity-Access-Management",
+      "app_type": "Satelit",
+      "domain": "Security",
+      "criticality": "Low",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_Identity_Access_Management",
+      "it_owner": "IT_Identity_Access_Management",
+      "vendor": "TCS",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Identity-Access-Management Capability",
+          "description": "Business function handled by Identity-Access-Management"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "Logging-Monitoring",
+      "app_type": "Core",
+      "domain": "Wealth Management",
+      "criticality": "Medium",
+      "lifecycle": "Active",
+      "business_owner": "Owner_Logging_Monitoring",
+      "it_owner": "IT_Logging_Monitoring",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Logging-Monitoring Capability",
+          "description": "Business function handled by Logging-Monitoring"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "DevOps-Pipeline",
+      "app_type": "Satelit",
+      "domain": "Wealth Management",
+      "criticality": "Critical",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_DevOps_Pipeline",
+      "it_owner": "IT_DevOps_Pipeline",
+      "vendor": "FinTech Ltd",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Java Spring Boot",
+          "database": "Oracle DB",
+          "runtime": "JVM 17",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "DevOps-Pipeline Capability",
+          "description": "Business function handled by DevOps-Pipeline"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "Treasury-Forex",
+      "app_type": "Satelit",
+      "domain": "Risk & Compliance",
+      "criticality": "Low",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_Treasury_Forex",
+      "it_owner": "IT_Treasury_Forex",
+      "vendor": "Accenture",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Python FastAPI",
+          "database": "MongoDB",
+          "runtime": "Python 3.11",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Treasury-Forex Capability",
+          "description": "Business function handled by Treasury-Forex"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "High"
+        }
+      ]
+    },
+    {
+      "name": "Liquidity-Management",
+      "app_type": "Core",
+      "domain": "Digital Channels",
+      "criticality": "Critical",
+      "lifecycle": "Legacy",
+      "business_owner": "Owner_Liquidity_Management",
+      "it_owner": "IT_Liquidity_Management",
+      "vendor": "FinTech Ltd",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Liquidity-Management Capability",
+          "description": "Business function handled by Liquidity-Management"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "CustomerChatbot",
+      "app_type": "Core",
+      "domain": "Data & Analytics",
+      "criticality": "Critical",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_CustomerChatbot",
+      "it_owner": "IT_CustomerChatbot",
+      "vendor": "Capgemini",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Angular",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "CustomerChatbot Capability",
+          "description": "Business function handled by CustomerChatbot"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "High"
+        }
+      ]
+    },
+    {
+      "name": "OpenBanking-API",
+      "app_type": "Core",
+      "domain": "Customer Relations",
+      "criticality": "Critical",
+      "lifecycle": "Planned",
+      "business_owner": "Owner_OpenBanking_API",
+      "it_owner": "IT_OpenBanking_API",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "On-prem"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "React Native",
+          "database": "PostgreSQL",
+          "runtime": "Node.js",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "OpenBanking-API Capability",
+          "description": "Business function handled by OpenBanking-API"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "Low"
+        }
+      ]
+    },
+    {
+      "name": "Fintech-Partner-Gateway",
+      "app_type": "Satelit",
+      "domain": "Infrastructure",
+      "criticality": "Medium",
+      "lifecycle": "Active",
+      "business_owner": "Owner_Fintech_Partner_Gateway",
+      "it_owner": "IT_Fintech_Partner_Gateway",
+      "vendor": "Salesforce",
+      "environments": [
+        {
+          "env_type": "PROD",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        },
+        {
+          "env_type": "UAT",
+          "region": "EU-Central",
+          "hosting": "Cloud"
+        }
+      ],
+      "technologies": [
+        {
+          "stack": "Java Spring Boot",
+          "database": "Oracle DB",
+          "runtime": "JVM 17",
+          "vendor_product": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "name": "Fintech-Partner-Gateway Capability",
+          "description": "Business function handled by Fintech-Partner-Gateway"
+        }
+      ],
+      "tech_debts": [
+        {
+          "description": "Legacy components requiring modernization."
+        }
+      ],
+      "risks": [
+        {
+          "description": "Operational risk due to system dependency.",
+          "severity": "High"
+        }
       ]
     }
   ],
   "integrations": [
     {
-      "source_app": "MobileBanking-App",
-      "target_app": "CoreBanking-Alpha",
-      "integration_type": "API",
-      "volume": 250000,
-      "data_sensitivity": "High"
-    },
-    {
-      "source_app": "CoreBanking-Alpha",
-      "target_app": "FraudGuard-Pro",
-      "integration_type": "Message",
-      "volume": 500000,
-      "data_sensitivity": "High"
+      "source_app": "IT-ServiceDesk",
+      "target_app": "Regulatory-Reporting",
+      "integration_type": "File",
+      "volume": 217339,
+      "data_sensitivity": "Low"
     },
     {
       "source_app": "CRM-Salesforce",
-      "target_app": "CoreBanking-Alpha",
+      "target_app": "Logging-Monitoring",
+      "integration_type": "File",
+      "volume": 230268,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "IT-ServiceDesk",
+      "target_app": "FraudDetection-Pro",
       "integration_type": "API",
-      "volume": 15000,
+      "volume": 122804,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "Treasury-Management",
+      "target_app": "HR-Portal",
+      "integration_type": "API",
+      "volume": 378886,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "InternetBanking-Portal",
+      "target_app": "Payments-Hub",
+      "integration_type": "Message",
+      "volume": 257186,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "OpenBanking-API",
+      "target_app": "HR-Portal",
+      "integration_type": "API",
+      "volume": 455934,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "DigitalWallet",
+      "target_app": "AML-Monitor",
+      "integration_type": "File",
+      "volume": 486986,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "KYC-Service",
+      "target_app": "Treasury-Management",
+      "integration_type": "API",
+      "volume": 83118,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "API-Gateway",
+      "target_app": "Payroll-System",
+      "integration_type": "Message",
+      "volume": 369227,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "MobileBanking-App",
+      "target_app": "RiskReporting-System",
+      "integration_type": "File",
+      "volume": 369069,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "DigitalWallet",
+      "target_app": "CustomerChatbot",
+      "integration_type": "File",
+      "volume": 96786,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "InternetBanking-Portal",
+      "target_app": "Treasury-Forex",
+      "integration_type": "Message",
+      "volume": 262156,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "Fintech-Partner-Gateway",
+      "target_app": "OpenBanking-API",
+      "integration_type": "File",
+      "volume": 299708,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "Investment-Advisor",
+      "target_app": "LoanOrigination-Service",
+      "integration_type": "Message",
+      "volume": 317966,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "API-Gateway",
+      "target_app": "AML-Monitor",
+      "integration_type": "API",
+      "volume": 306861,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "POS-Gateway",
+      "target_app": "BranchOperations-Core",
+      "integration_type": "Message",
+      "volume": 499316,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "DataLake-Platform",
+      "target_app": "Treasury-Forex",
+      "integration_type": "API",
+      "volume": 498293,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "LoanOrigination-Service",
+      "target_app": "Customer360-Platform",
+      "integration_type": "API",
+      "volume": 282926,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "CustomerChatbot",
+      "target_app": "Regulatory-Reporting",
+      "integration_type": "File",
+      "volume": 299653,
       "data_sensitivity": "Medium"
     },
     {
       "source_app": "HR-Portal",
-      "target_app": "CoreBanking-Alpha",
+      "target_app": "OpenBanking-API",
+      "integration_type": "Message",
+      "volume": 354291,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "LoanOrigination-Service",
+      "target_app": "CardProcessing-System",
+      "integration_type": "Message",
+      "volume": 386694,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "ATM-Switch",
+      "target_app": "Treasury-Forex",
       "integration_type": "File",
-      "volume": 1,
+      "volume": 180481,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "OpenBanking-API",
+      "target_app": "Regulatory-Reporting",
+      "integration_type": "API",
+      "volume": 292615,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "CustomerChatbot",
+      "target_app": "DocumentManagement-System",
+      "integration_type": "API",
+      "volume": 376374,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "Customer360-Platform",
+      "target_app": "InternetBanking-Portal",
+      "integration_type": "File",
+      "volume": 123528,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "RiskReporting-System",
+      "target_app": "Investment-Advisor",
+      "integration_type": "Message",
+      "volume": 442192,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "CardProcessing-System",
+      "target_app": "ATM-Switch",
+      "integration_type": "API",
+      "volume": 460034,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "DocumentManagement-System",
+      "target_app": "CustomerNotifications",
+      "integration_type": "File",
+      "volume": 228212,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "CustomerChatbot",
+      "target_app": "Payroll-System",
+      "integration_type": "Message",
+      "volume": 171135,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "CustomerChatbot",
+      "target_app": "Liquidity-Management",
+      "integration_type": "File",
+      "volume": 4870,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "OpenBanking-API",
+      "target_app": "CoreBanking-Engine",
+      "integration_type": "File",
+      "volume": 412860,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "CreditScoring-Engine",
+      "target_app": "DigitalWallet",
+      "integration_type": "Message",
+      "volume": 187114,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "CRM-Salesforce",
+      "target_app": "CardProcessing-System",
+      "integration_type": "API",
+      "volume": 46679,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "Regulatory-Reporting",
+      "target_app": "FraudDetection-Pro",
+      "integration_type": "API",
+      "volume": 259621,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "Investment-Advisor",
+      "target_app": "Treasury-Management",
+      "integration_type": "File",
+      "volume": 19792,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "AML-Monitor",
+      "target_app": "WealthManagement-Platform",
+      "integration_type": "API",
+      "volume": 214794,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "POS-Gateway",
+      "target_app": "Investment-Advisor",
+      "integration_type": "File",
+      "volume": 68214,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "FraudDetection-Pro",
+      "target_app": "ATM-Switch",
+      "integration_type": "API",
+      "volume": 370731,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "Customer360-Platform",
+      "target_app": "ATM-Switch",
+      "integration_type": "Message",
+      "volume": 238477,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "DataLake-Platform",
+      "target_app": "DocumentManagement-System",
+      "integration_type": "Message",
+      "volume": 102875,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "VendorManagement",
+      "target_app": "Regulatory-Reporting",
+      "integration_type": "File",
+      "volume": 253706,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "CardProcessing-System",
+      "target_app": "IT-ServiceDesk",
+      "integration_type": "File",
+      "volume": 159499,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "WealthManagement-Platform",
+      "target_app": "CRM-Salesforce",
+      "integration_type": "Message",
+      "volume": 322989,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "Logging-Monitoring",
+      "target_app": "Payments-Hub",
+      "integration_type": "Message",
+      "volume": 302138,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "TradeFinance-Core",
+      "target_app": "Fintech-Partner-Gateway",
+      "integration_type": "API",
+      "volume": 490274,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "Payroll-System",
+      "target_app": "Payments-Hub",
+      "integration_type": "Message",
+      "volume": 343930,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "Treasury-Management",
+      "target_app": "DevOps-Pipeline",
+      "integration_type": "Message",
+      "volume": 343221,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "Fintech-Partner-Gateway",
+      "target_app": "KYC-Service",
+      "integration_type": "File",
+      "volume": 311402,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "WealthManagement-Platform",
+      "target_app": "Treasury-Forex",
+      "integration_type": "API",
+      "volume": 12853,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "CardProcessing-System",
+      "target_app": "Logging-Monitoring",
+      "integration_type": "Message",
+      "volume": 326087,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "RiskReporting-System",
+      "target_app": "TradeFinance-Core",
+      "integration_type": "Message",
+      "volume": 192613,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "TradeFinance-Core",
+      "target_app": "DigitalWallet",
+      "integration_type": "API",
+      "volume": 419402,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "DocumentManagement-System",
+      "target_app": "ATM-Switch",
+      "integration_type": "File",
+      "volume": 223915,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "Treasury-Management",
+      "target_app": "AML-Monitor",
+      "integration_type": "API",
+      "volume": 491700,
+      "data_sensitivity": "Low"
+    },
+    {
+      "source_app": "WealthManagement-Platform",
+      "target_app": "RiskReporting-System",
+      "integration_type": "Message",
+      "volume": 358150,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "CustomerNotifications",
+      "target_app": "Identity-Access-Management",
+      "integration_type": "Message",
+      "volume": 81620,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "Liquidity-Management",
+      "target_app": "DataLake-Platform",
+      "integration_type": "File",
+      "volume": 142061,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "CardProcessing-System",
+      "target_app": "Liquidity-Management",
+      "integration_type": "Message",
+      "volume": 24140,
+      "data_sensitivity": "Medium"
+    },
+    {
+      "source_app": "CustomerNotifications",
+      "target_app": "Logging-Monitoring",
+      "integration_type": "Message",
+      "volume": 272033,
+      "data_sensitivity": "High"
+    },
+    {
+      "source_app": "POS-Gateway",
+      "target_app": "IT-ServiceDesk",
+      "integration_type": "File",
+      "volume": 245247,
       "data_sensitivity": "Medium"
     }
   ]
