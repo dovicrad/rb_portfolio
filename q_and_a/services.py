@@ -1,8 +1,10 @@
-from openai import OpenAI
 import os
+import json
 import logging
+from typing import Any, Dict, List, cast
+from openai import OpenAI
+from openai.types.chat import ChatCompletionMessageParam
 from applications.models import Application
-from integrations.models import Integration
 
 logger = logging.getLogger(__name__)
 
@@ -11,97 +13,144 @@ class QAndAService:
     def __init__(self):
         api_key = os.environ.get("OPENAI_API_KEY")
         if not api_key:
-            logger.error("OPENAI_API_KEY is not set in environment")
+            logger.error("OPENAI_API_KEY is not set in the environment.")
             raise RuntimeError("Missing OPENAI_API_KEY")
 
         self.client = OpenAI(api_key=api_key)
-        logger.info("QAndAService initialized with OpenAI client")
+        self.model = "gpt-4o-mini"
+        logger.info("QAndAService initialized successfully.")
 
     def get_answer(self, question: str) -> str:
-        """
-        Generates an answer based on application portfolio context.
-        """
-        logger.info("Received question: %s", question)
+        try:
+            context = self._gather_context()
+            messages = self._build_messages(context, question)
 
-        context = self._gather_context()
-        logger.debug("Context length: %s characters", len(context))
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=messages
+            )
 
-        messages = [
+            content = response.choices[0].message.content
+            if content is None:
+                logger.warning("OpenAI returned empty content.")
+                return "Omlouvám se, systém nevrátil žádnou odpověď."
+
+            return content.strip()
+
+        except Exception as e:
+            logger.exception("Error calling OpenAI API: %s", str(e))
+            return "Omlouvám se, ale došlo k chybě při zpracování vašeho dotazu."
+
+    def get_structured_recommendations(self) -> Dict[str, Any]:
+        try:
+            context = self._gather_context()
+            prompt = (
+                "Based on the provided application portfolio context, please provide structured recommendations "
+                "in the following JSON format. The language for all string values must be Czech. "
+                '{ '
+                '"top_refactoring_apps": [{"name": "App Name", "reason": "Brief reason"}], '
+                '"main_risks": "Summary of main risks across the portfolio", '
+                '"tech_debt_areas": "Identification of areas with the highest technical debt" '
+                '} '
+                "For 'top_refactoring_apps', provide a JSON array of objects, each with 'name' and 'reason' keys. "
+                "For 'main_risks' and 'tech_debt_areas', provide a single formatted string (you can use HTML tags like <br> or <ul><li> for formatting)."
+            )
+            
+            messages = [
+                {
+                    "role": "system",
+                    "content": (
+                        "You are an expert IT consultant analyzing an application portfolio. "
+                        "You must provide your response in a valid JSON format as requested by the user."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": f"Context:\n{context}\n\nRequest: {prompt}",
+                },
+            ]
+
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=messages,
+                response_format={"type": "json_object"}
+            )
+
+            content = response.choices[0].message.content
+            if content is None:
+                logger.warning("OpenAI returned empty content for recommendations.")
+                return {
+                    "top_refactoring_apps": [],
+                    "main_risks": "Nedostupná data.",
+                    "tech_debt_areas": "Nedostupná data."
+                }
+
+            return json.loads(content)
+
+        except Exception as e:
+            logger.exception("Error getting structured recommendations: %s", str(e))
+            return {
+                "top_refactoring_apps": [],
+                "main_risks": "Chyba při načítání.",
+                "tech_debt_areas": "Chyba při načítání."
+            }
+
+    @staticmethod
+    def _build_messages(context: str, question: str) -> List[ChatCompletionMessageParam]:
+        return cast(List[ChatCompletionMessageParam], [
             {
                 "role": "system",
                 "content": (
                     "You are a helpful AI assistant for an application portfolio "
-                    "management system. Use the provided context only. "
-                    "If you don't know the answer, say so."
+                    "management system. Use the provided JSON context strictly to "
+                    "answer the question. If the answer cannot be found, say so."
                 ),
             },
             {
                 "role": "user",
                 "content": f"Context:\n{context}\n\nQuestion: {question}",
             },
-        ]
-
-        try:
-            logger.info("Sending request to OpenAI model=gpt-4o-mini")
-
-            response = self.client.responses.create(
-                model="gpt-4o-mini",
-                input=messages,
-            )
-
-            answer = response.output_text.strip()
-            logger.info("OpenAI response received successfully")
-            logger.debug("OpenAI raw response: %s", response)
-
-            return answer
-
-        except Exception as e:
-            logger.exception("Error calling OpenAI API")
-            return "Omlouvám se, ale došlo k chybě při zpracování vašeho dotazu."
+        ])
 
     def _gather_context(self) -> str:
-        """
-        Collects relevant information about all applications.
-        WARNING: This can grow very large and expensive.
-        """
-        logger.info("Gathering application portfolio context")
+        applications = Application.objects.all().prefetch_related(
+            'environments', 'technologies', 'capabilities', 'tech_debts', 'risks',
+            'outbound_integrations__target_app', 'inbound_integrations__source_app'
+        )
 
-        applications = Application.objects.all()
-        logger.debug("Found %s applications", applications.count())
-
-        context_parts = ["Applications:\n"]
-
-        for app in applications:
-            logger.debug("Processing app: %s", app.name)
-
-            context_parts.append(f"- Name: {app.name}")
-            context_parts.append(f"  Type: {app.app_type}")
-            context_parts.append(f"  Lifecycle: {app.lifecycle}")
-            context_parts.append(f"  Business Owner: {app.business_owner}")
-            context_parts.append(f"  IT Owner: {app.it_owner}")
-            context_parts.append(f"  Description: {app.criticality}")
-
-            # Technologies
-            techs = list(app.technologies.all())
-            if techs:
-                tech_str = ", ".join(f"{t.stack} ({t.runtime})" for t in techs)
-                context_parts.append(f"  Technologies: {tech_str}")
-
-            # Integrations
-            outbound = list(Integration.objects.filter(source_app=app))
-            inbound = list(Integration.objects.filter(target_app=app))
-
-            if outbound:
-                out_str = ", ".join(f"To {i.target_app.name} ({i.integration_type})" for i in outbound)
-                context_parts.append(f"  Outbound Integrations: {out_str}")
-
-            if inbound:
-                in_str = ", ".join(f"From {i.source_app.name} ({i.integration_type})" for i in inbound)
-                context_parts.append(f"  Inbound Integrations: {in_str}")
-
-            context_parts.append("")  # blank line
-
-        context = "\n".join(context_parts)
-        logger.info("Context generated (%s chars)", len(context))
-
+        portfolio_data = [self._clean_dict(self._format_app(app)) for app in applications]
+        context = json.dumps({"apps": portfolio_data}, separators=(',', ':'))
+        logger.debug("Optimized context length: %s characters", len(context))
         return context
+
+    def _clean_dict(self, data: Any) -> Any:
+        if isinstance(data, dict):
+            cleaned = {k: self._clean_dict(v) for k, v in data.items()}
+            return {k: v for k, v in cleaned.items() if v not in (None, "", [], {}, "N/A")}
+        elif isinstance(data, list):
+            cleaned = [self._clean_dict(item) for item in data]
+            return [item for item in cleaned if item not in (None, "", [], {}, "N/A")]
+        return data
+
+    @staticmethod
+    def _format_app(app: Application) -> Dict[str, Any]:
+        return {
+            "name": app.name,
+            "type": app.app_type,
+            "domain": app.domain,
+            "crit": app.criticality,
+            "owners": {
+                "biz": app.business_owner,
+                "it": app.it_owner,
+                "vendor": app.vendor
+            },
+            "envs": [f"{e.env_type}({e.hosting}/{e.region})" for e in app.environments.all()],
+            "tech": [f"{t.stack}/{t.database}/{t.runtime}" for t in app.technologies.all()],
+            "caps": [c.name for c in app.capabilities.all()],
+            "debts": [d.description for d in app.tech_debts.all()],
+            "risks": [f"{r.description}({r.severity})" for r in app.risks.all()],
+            "integrations": {
+                "out": [f"To {i.target_app.name}({i.integration_type})" for i in app.outbound_integrations.all()],
+                "in": [f"From {i.source_app.name}({i.integration_type})" for i in app.inbound_integrations.all()]
+            }
+        }
