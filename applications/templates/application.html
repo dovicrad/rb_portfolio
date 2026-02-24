@@ -23,7 +23,12 @@
             <div class="card shadow-sm">
                 <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
                     Integrační diagram
-                    <button type="button" class="btn-close" aria-label="Close" onclick="document.getElementById('mermaidContainer').style.display='none'"></button>
+                    <div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary me-2" id="copyMermaidCodeBtn" style="display: none;">
+                            <i class="bi bi-clipboard"></i> Kopírovat kód
+                        </button>
+                        <button type="button" class="btn-close" aria-label="Close" onclick="document.getElementById('mermaidContainer').style.display='none'"></button>
+                    </div>
                 </div>
                 <div class="card-body text-center">
                     <div id="mermaidGraph" class="mermaid">
@@ -188,16 +193,20 @@
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
     mermaid.initialize({ startOnLoad: false });
 
+    let currentMermaidCode = ''; // Variable to store the mermaid code
+
     document.getElementById('generateMermaidBtn').addEventListener('click', function() {
         const container = document.getElementById('mermaidContainer');
         const graphDiv = document.getElementById('mermaidGraph');
         const loadingDiv = document.getElementById('mermaidLoading');
         const errorDiv = document.getElementById('mermaidError');
+        const copyBtn = document.getElementById('copyMermaidCodeBtn');
 
         container.style.display = 'block';
         graphDiv.innerHTML = '';
         errorDiv.style.display = 'none';
         loadingDiv.style.display = 'block';
+        copyBtn.style.display = 'none';
 
         fetch("{% url 'generate_mermaid' application.pk %}", {
             method: "POST",
@@ -209,12 +218,12 @@
         .then(data => {
             loadingDiv.style.display = 'none';
             if (data.mermaid_code) {
-                // Clean up code if it contains markdown code blocks
-                let code = data.mermaid_code.replace(/```mermaid/g, '').replace(/```/g, '').trim();
+                currentMermaidCode = data.mermaid_code.replace(/```mermaid/g, '').replace(/```/g, '').trim(); // Store cleaned code
 
                 // Render the diagram
-                mermaid.render('mermaidGraphSvg', code).then(result => {
+                mermaid.render('mermaidGraphSvg', currentMermaidCode).then(result => {
                     graphDiv.innerHTML = result.svg;
+                    copyBtn.style.display = 'inline-block'; // Show copy button after successful render
                 }).catch(err => {
                     console.error(err);
                     errorDiv.textContent = "Chyba při vykreslování diagramu. Zkuste to prosím znovu.";
@@ -231,6 +240,20 @@
             errorDiv.style.display = 'block';
             console.error('Error:', error);
         });
+    });
+
+    document.getElementById('copyMermaidCodeBtn').addEventListener('click', function() {
+        if (currentMermaidCode) {
+            navigator.clipboard.writeText(currentMermaidCode).then(() => {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="bi bi-check-lg"></i> Zkopírováno!';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
     });
 </script>
 {% endblock %}
