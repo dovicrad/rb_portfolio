@@ -218,13 +218,13 @@ class QAndAService:
         integrations: Dict[str, List[str]] = {}
         if "outbound_integrations" in sources:
             integrations["outbound"] = [
-                f"{i.target_app.name}:{i.integration_type}"
+                f"{i.target_app.name}:{i.integration_type} (Volume: {i.volume}, Sensitivity: {i.data_sensitivity})"
                 for i in app.outbound_integrations.all()
             ]
 
         if "inbound_integrations" in sources:
             integrations["inbound"] = [
-                f"{i.source_app.name}:{i.integration_type}"
+                f"{i.source_app.name}:{i.integration_type} (Volume: {i.volume}, Sensitivity: {i.data_sensitivity})"
                 for i in app.inbound_integrations.all()
             ]
 
