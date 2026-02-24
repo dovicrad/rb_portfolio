@@ -1,11 +1,21 @@
 # Potrofilo bankovních aplikací
 
 ## Jak spustit:
-1. Zkopírovat `.env.example` jako `.env`
-2. Do `.env` vložit svůj OpenAI API klíč (OPENAI_API_KEY)
-3. Spustit aplikaci pomocí:
-   docker-compose up --build
-4. Po spuštění kontejnerů otevřít na adrese http://127.0.0.1:8000
+Šlo by pustit i lokálně, ale doufám že docker nebude problém, ale usnadnění práce :D
+
+### Docker container
+1. Stahnout si repozitář 
+2. Zapnout si Docker Engine
+3. Otevřít cmd v kořenové složce
+4. Nastavit svůj OpenAI API klíč (OPENAI_API_KEY) jako proměnnou prostředí:
+   - **Windows (CMD):** `set OPENAI_API_KEY=sk-...`
+   - **Linux/macOS:** `export OPENAI_API_KEY='sk-...'`
+5. Spustit aplikaci pomocí:
+```bash
+docker-compose up --build
+```
+6. Po spuštění kontejnerů otevřít na adrese http://127.0.0.1:8000
+
 
 # Routes
 - `/` → redirect to `/dashboard`
@@ -14,5 +24,5 @@
 - `/aplikace/{id}` → application detail + Mermaid diagram  
 - `/integrations` → RESTful API (CRUD for integrations)
 
-## diagram
-diagram je napsany v plantUml v souboru: ./class.puml
+## Class diagram
+Diagram tříd je napsany v plantUml v souboru: ./class.puml
