@@ -16,6 +16,25 @@ docker-compose up --build
 ```
 6. Po spuštění kontejnerů otevřít na adrese http://127.0.0.1:8000
 
+# Co bych změnil, bylo být více času..
+- Security 
+  - login/registr
+  - omezení přístupu podle oprávnění
+  - lepší handle s django_key
+- Performance
+  - Vektorovou db v dockeru
+  - Zlepšit Ai
+    - vyzkoušet více ai modelů (vzal jsem 4.1-mini na všechno a jiné jsem nezkoušel)
+    - vyladit prompty
+- UI/UX
+  - Více relevantních statů v dashboardu, možná timeline v dashboard
+  - Celkově zlepšit UX design
+- Kód
+  - Některé soubory rozkouskouvat do menších čitelnějších celků, stejně tak některé metody
+  - Udělat unit a integrační testy
+- Data
+  - Zvetšit model dat
+  - Pro mock data vytvořit více diverzity nebo skrze CI/CD a fetchovat reálná data :D 
 
 # Routes
 - `/` → redirect to `/dashboard`
