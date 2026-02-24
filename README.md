@@ -7,9 +7,9 @@
 1. Stahnout si repozitář 
 2. Zapnout si Docker Engine
 3. Otevřít cmd v kořenové složce
-4. Nastavit svůj OpenAI API klíč (OPENAI_API_KEY) jako proměnnou prostředí:
-   - **Windows (CMD):** `set OPENAI_API_KEY=sk-...`
-   - **Linux/macOS:** `export OPENAI_API_KEY='sk-...'`
+4. Nastavit svůj OpenAI API secret (OPENAI_API_KEY)
+- V kořenovém adresáři vložit do souboru secret.txt jako plain text
+- nebo do .env soubrou vložit jako OPENAI_API_KEY=sk...
 5. Spustit aplikaci pomocí:
 ```bash
 docker-compose up --build
