@@ -41,6 +41,7 @@
                 <div class="card-footer bg-white">
                     <form id="chat-form" class="d-flex">
                         {% csrf_token %}
+                        <label for="user-input" class="visually-hidden">Vaše otázka</label>
                         <input type="text" id="user-input" class="form-control me-2" placeholder="Napište svou otázku..." required>
                         <button type="submit" class="btn btn-primary">Odeslat</button>
                     </form>
@@ -57,6 +58,12 @@
             .then(response => response.json())
             .then(data => {
                 const recommendationsContent = document.getElementById('structured-recommendations-content');
+
+                // Check if data contains the expected fields and they are not null/undefined
+                if (!data || !data.top_refactoring_apps || !data.main_risks || !data.tech_debt_areas) {
+                     recommendationsContent.innerHTML = `<div class="text-danger">Omlouvám se, ale AI asistent momentálně není k dispozici. Zkuste to prosím později.</div>`;
+                     return;
+                }
 
                 let refactoringAppsHtml = '';
                 if (Array.isArray(data.top_refactoring_apps)) {
@@ -118,7 +125,11 @@
                 document.getElementById('loading-indicator').remove();
                 const botMsgDiv = document.createElement('div');
                 botMsgDiv.className = 'd-flex justify-content-start mb-3';
-                botMsgDiv.innerHTML = `<div class="p-3 bg-light border rounded shadow-sm" style="max-width: 80%;">${data.answer}</div>`;
+                if (data.answer) {
+                    botMsgDiv.innerHTML = `<div class="p-3 bg-light border rounded shadow-sm" style="max-width: 80%;">${data.answer}</div>`;
+                } else {
+                    botMsgDiv.innerHTML = `<div class="p-3 bg-danger text-white rounded shadow-sm" style="max-width: 80%;">Omlouvám se, ale nastala chyba. Zkuste to prosím později.</div>`;
+                }
                 chatWindow.appendChild(botMsgDiv);
                 chatWindow.scrollTop = chatWindow.scrollHeight;
             })
@@ -127,7 +138,7 @@
                 document.getElementById('loading-indicator').remove();
                 const errorMsgDiv = document.createElement('div');
                 errorMsgDiv.className = 'd-flex justify-content-start mb-3';
-                errorMsgDiv.innerHTML = `<div class="p-3 bg-danger text-white rounded shadow-sm" style="max-width: 80%;">Došlo k chybě. Zkuste to prosím znovu.</div>`;
+                errorMsgDiv.innerHTML = `<div class="p-3 bg-danger text-white rounded shadow-sm" style="max-width: 80%;">Omlouvám se, ale nastala chyba. Zkuste to prosím později.</div>`;
                 chatWindow.appendChild(errorMsgDiv);
                 chatWindow.scrollTop = chatWindow.scrollHeight;
             });

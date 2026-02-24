@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.db.models import Count, Q
-from applications.models import Application, Environment, TechDebt, Risk
+from applications.models import Application, TechDebt, Risk
 
 def home(request):
     total_apps = Application.objects.count()

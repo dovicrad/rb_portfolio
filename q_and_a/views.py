@@ -39,7 +39,7 @@ def q_and_a_home(request):
             history.append({"role": "user", "content": question})
             history.append({"role": "assistant", "content": answer})
             
-            # Limit history size to prevent session bloat (e.g., last 20 messages)
+            # Limit history size
             if len(history) > 20:
                 history = history[-20:]
             
