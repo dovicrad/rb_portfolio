@@ -110,8 +110,14 @@ class QAndAService:
         }
 
         try:
-            # Gather full context for recommendations
-            context = self._trim_context(self._gather_context())
+            # First, determine which context is needed for generating recommendations.
+            recommendation_prompt = (
+                "Identifikuj hlavní kandidáty na refactoring, hlavní rizika a oblasti technického dluhu."
+            )
+            sources = self._select_context_sources(recommendation_prompt)
+
+            # Gather the selected context
+            context = self._trim_context(self._gather_context(sources))
 
             messages: list[ChatCompletionMessageParam] = [
                 ChatCompletionSystemMessageParam(role="system", content=SYSTEM_PROMPT_RECOMMENDATIONS),
